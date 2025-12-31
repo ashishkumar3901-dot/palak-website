@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Palak 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',system-ui;
+background:linear-gradient(145deg,#ffd6f6,#ffadd6,#ffc7ec);
+overflow-x:hidden;
+}
+
+/* dreamy glow aura */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:radial-gradient(circle,#fff3fa 10%,transparent 40%),
+radial-gradient(circle at bottom,#ffd0f3 10%,transparent 50%);
+opacity:.8;
+pointer-events:none;
+}
+
+/* floating background hearts */
+.bg-heart{
+position:fixed;
+font-size:24px;
+color:#ff5fa7;
+opacity:.5;
+animation:floaty 9s linear infinite;
+}
+@keyframes floaty{
+0%{transform:translateY(0);}
+100%{transform:translateY(-900px);opacity:0;}
+}
+
+.center{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+min-height:100vh;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,.92);
+padding:35px;
+border-radius:30px;
+box-shadow:0 25px 80px rgba(255,0,128,.25);
+max-width:850px;
+margin:25px;
+border:1px solid #ffe2f4;
+}
+
+h1{
+color:#ff1f7f;
+font-family:'Dancing Script';
+font-size:38px;
+letter-spacing:1px;
+text-shadow:0 0 10px rgba(255,0,130,.3);
+}
+
+p{
+color:#5f0041;
+line-height:1.9;
+font-size:18px;
+}
+
+button{
+background:linear-gradient(135deg,#ff4fa2,#ff7acb);
+color:white;
+border:none;
+padding:15px 45px;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+margin-top:25px;
+box-shadow:0 10px 35px rgba(255,0,130,.4);
+transition:.3s;
+}
+button:hover{
+transform:translateY(-4px) scale(1.02);
+}
+
+.hidden{display:none}
+
+/* click pop hearts */
+.pop{
+position:fixed;
+font-size:30px;
+animation:popUp .8s ease-out forwards;
+}
+@keyframes popUp{
+0%{transform:scale(0);}
+70%{transform:scale(1.5);}
+100%{transform:scale(1);opacity:0;}
+}
+
+/* floating soft hearts */
+.heart{
+position:fixed;
+color:#ff3f8e;
+font-size:28px;
+animation:floating 6s linear infinite;
+opacity:.9;
+pointer-events:none;
+}
+@keyframes floating{
+0%{transform:translateY(0);opacity:.9}
+100%{transform:translateY(-950px);opacity:0}
+}
+
+/* gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.gbox{
+background:#fff2fb;
+padding:13px;
+border-radius:18px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+transition:.3s;
+}
+.gbox:hover{
+transform:translateY(-5px);
+}
+
+.gbox img{
+width:100%;
+border-radius:15px;
+}
+
+.caption{
+font-size:15px;
+color:#ff0f7a;
+margin-top:8px;
+font-weight:500;
+text-shadow:0 0 2px rgba(255,0,122,.2);
+}
+
+input{
+padding:12px 20px;
+border-radius:30px;
+border:2px solid #ff74be;
+outline:none;
+font-size:17px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- floating bg hearts -->
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="bg-heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.bottom="-20px";
+h.style.fontSize=(18+Math.random()*30)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),9000);
+},600);
+</script>
+
+
+<!-- PAGE 1 -->
+<section id="page1" class="center">
+<div class="card">
+<h1>Happy New Year Palak ✨</h1>
+<p>Before you step into this year… here is a tiny pink universe made just for you — soft, beautiful, warm and full of love 💗</p>
+
+<audio id="song">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic();popHeart(event)">Play Music 🎶</button>
+<button onclick="next(2);popHeart(event)">Enter The Magic ➜</button>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" class="center hidden">
+<div class="card">
+<h1>A Soft Reminder 🌷</h1>
+<p>
+You don’t just exist.<br>
+You make things warmer.<br>
+You make days softer.<br>
+You make people smile without trying.<br><br>
+You deserve love, peace, laughter,<br>
+and a year that is as kind to you as your heart is 💖
+</p>
+
+<button onclick="next(3);popHeart(event)">Continue ➜</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3" class="center hidden">
+<div class="card">
+<h1>Little Pieces of Sunshine 💐</h1>
+
+<div class="gallery">
+<script>
+let pics = [
+"A1.jpg","A2.jpg","A3.jpg",
+"A5.jpg","A6.jpg","A7.jpg",
+"A8.jpg","A9.jpg","A10.jpg",
+"A11.jpg","A12.jpg","A13.jpg",
+"A14.jpg","A15.jpg"
+];
+
+let text = [
+"Not just pretty… beautifully alive ✨",
+"You light up rooms without trying 💗",
+"Soft heart, strong soul, prettiest smile 🌷",
+"You don’t just look good, you feel good 😌",
+"The world feels softer when you smile 🌸",
+"You look like festival lights in human form 💖",
+"This one feels like happiness 🌼",
+"You make normal moments feel warm 🥹",
+"Grace. Calm. Kindness. Everything good 💞",
+"You radiate gentle strength ✨",
+"This picture is pure softness 💗",
+"Pretty? Yes. But sunshine too ☀️",
+"Your candid moments are adorable 😭💗",
+"Universe really did a masterpiece here 💫"
+];
+
+for(let i=0;i<pics.length;i++){
+document.write(`
+<div class='gbox'>
+<img src='${pics[i]}'>
+<div class='caption'>${text[i]}</div>
+</div>`);
+}
+</script>
+</div>
+
+<button onclick="next(4);popHeart(event)">Next Page ➜</button>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4" class="center hidden">
+<div class="card">
+<h1>More Of My Favourite Human 💞</h1>
+
+<div class="gallery">
+<script>
+let pics2 = [
+"A16.jpg","A17.jpg","A18.jpg","A19.jpg","A20.jpg","A21.jpg",
+"A22.jpg","A23.jpg","A24.jpg","A25.jpg","A26.jpg","A27.jpg","A28.jpg"
+];
+
+let text2 = [
+"You make life feel like a beautiful film 🎀",
+"You’re proof gentle can still be powerful 💫",
+"Energy so comforting it feels like home 🥹",
+"This smile deserves everything good 💗",
+"You make moments prettier by existing ✨",
+"This feels like joy dressing up 🌸",
+"Happiness suspiciously looks like you 💞",
+"Even your silly moments are adorable 😂💗",
+"This one is pure serotonin ✨",
+"You look like celebration 🎆",
+"You deserve love in every form 💗",
+"Joy. Warmth. Sunshine. Everything nice 🌷",
+"And just remember, you are deeply loved 💖"
+];
+
+for(let i=0;i<pics2.length;i++){
+document.write(`
+<div class='gbox'>
+<img src='${pics2[i]}'>
+<div class='caption'>${text2[i]}</div>
+</div>`);
+}
+</script>
+</div>
+
+<button onclick="next(6);popHeart(event)">Next ➜</button>
+
+<button onclick="next(5);popHeart(event)">Secret Surprise Page 😉</button>
+
+</div>
+</section>
+
+
+<!-- SECRET PASSWORD PAGE -->
+<section id="page5" class="center hidden">
+<div class="card">
+<h1>Secret Surprise Page 🔐💗</h1>
+<p>Shhh… only the cutest person in the universe can unlock this 💫<br>
+Hint: It’s something sweet… maybe your name… or something you deserve to be called 😉</p>
+
+<input id="pass" placeholder="Enter password...">
+<br>
+<button onclick="check();popHeart(event)">Unlock 💞</button>
+<p id="wrong" style="color:red;display:none;">hehe nice try but no 😝</p>
+</div>
+</section>
+
+<!-- SECRET REWARD PAGE -->
+<section id="page6" class="center hidden">
+<div class="card">
+<h1>You Did It 😭💗</h1>
+<p style="font-size:18px;">
+See? You unlock happiness.<br>
+You unlock love.<br>
+You unlock warmth.<br>
+Because you are that kind of person ✨<br><br>
+You make the world prettier just by being in it.<br>
+And you make people like me ridiculously grateful that you exist 🥹💞
+</p>
+
+<button onclick="next(7);popHeart(event)">Final Page ➜</button>
+</div>
+</section>
+
+
+<!-- FINAL -->
+<section id="page7" class="center hidden">
+<div class="card">
+<h1>Before You Go 💌</h1>
+
+<p style="font-size:18px;line-height:2;">
+Heyyy there Precious 😁😁 Hope u liked thisss 💗<br>
+Just wanted to say that no matter how many things happened this year<br>
+you still are the most favourite person of mine this year ✨💞<br><br>
+And I for sure know you will be my favourite one in the upcoming year too 🥺💞<br>
+You deserve the whole universe ❤️💖<br><br>
+I hope this year gives you everything you wish for —<br>
+from being the best CA finalist ever ✨<br>
+to having the most aesthetic birthday pics again 😂😭✨<br><br>
+Wishing you tonsss of happiness 💗💗💗💞💞💞✨
+</p>
+
+<button onclick="popHeart(event)">💗</button>
+</div>
+</section>
+
+<script>
+
+function next(n){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById("page"+n).classList.remove("hidden");
+}
+
+function playMusic(){
+document.getElementById("song").play();
+}
+
+/* floating calm hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},800);
+
+/* click heart pop */
+function popHeart(e){
+let h=document.createElement("div");
+h.className="pop";
+h.innerHTML="💗";
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),900);
+}
+
+/* MULTIPLE PASSWORDS */
+function check(){
+let p=document.getElementById("pass").value.trim().toUpperCase();
+
+let passwords = ["PALAK","PRECIOUS","PRINCESS","LOVE"];
+
+if(passwords.includes(p)){
+next(6);
+} 
+else{
+document.getElementById("wrong").style.display="block";
+}
+}
+
+</script>
+
+</body>
+</html>
